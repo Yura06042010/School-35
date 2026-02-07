@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подслушано 35</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                padding: 30px 15px;
+            }
+        }
+        
+        /* ШАПКА */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .header {
+                padding: 30px;
+                margin-bottom: 25px;
+            }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+        }
+        
+        @media (min-width: 768px) {
+            .logo-icon {
+                font-size: 44px;
+            }
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+        
+        /* ОСНОВНАЯ ФОРМА */
+        .main-form {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (min-width: 768px) {
+            .main-form {
+                padding: 30px;
+                margin-bottom: 25px;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e1e5f1;
+            border-radius: 15px;
+            font-size: 16px;
+            min-height: 140px;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f8faff;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e1e5f1;
+            border-radius: 15px;
+            font-size: 16px;
+            background: #f8faff;
+            transition: all 0.3s;
+            font-family: inherit;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: white;
+        }
+        
+        /* КНОПКИ */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 2px solid #e9ecef;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+        
+        .btn-moderator {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            color: white;
+        }
+        
+        /* СТАТУС */
+        .status {
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* МОДАЛЬНЫЕ ОКНА */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 20px auto;
+            animation: slideUp 0.4s;
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 25px 25px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h2 {
+            color: #2c3e50;
+            font-size: 22px;
+            margin: 0;
+        }
+        
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            border: none;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        /* ПРАВИЛА */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .rule-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .rule-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .rule-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .rule-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* АДМИН ПАНЕЛЬ */
+        .admin-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .admin-panel {
+                padding: 30px;
+            }
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .user-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .user-badge.moderator {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+        }
+        
+        .user-badge.teacher {
+            background: linear-gradient(135deg, #FFD166 0%, #FFB347 100%);
+        }
+        
+        .admin-header h2 {
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .messages-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 5px;
+        }
+        
+        .message-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .message-item.approved {
+            border-left-color: #2ecc71;
+            opacity: 0.7;
+        }
+        
+        .message-text {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .message-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message-controls .btn {
+            width: auto;
+            padding: 10px 15px;
+            font-size: 14px;
+            margin: 0;
+            flex: 1;
+        }
+        
+        /* ФОРМА ЛОГИНА */
+        .login-form {
+            margin-bottom: 20px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e1e5f1;
+            border-radius: 15px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+        
+        /* ИНФО БЛОК */
+        .info-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .info-block p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        /* СКРОЛЛБАР */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        
+        /* ПУСТОЙ ЭКРАН */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* СКРЫТЫЕ ЭЛЕМЕНТЫ ДЛЯ РАЗНЫХ РОЛЕЙ */
+        .admin-only {
+            display: none;
+        }
+        
+        .admin-only.show {
+            display: block;
+        }
+        
+        .moderator-only {
+            display: none;
+        }
+        
+        .moderator-only.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">👂</div>
+                <h1>Подслушано 35</h1>
+                <div class="logo-icon">📚</div>
+            </div>
+            <p class="subtitle">Анонимные школьные новости в Telegram</p>
+        </div>
+
+        <!-- ОСНОВНАЯ ФОРМА -->
+        <div class="main-form">
+            <form id="messageForm">
+                <div class="form-group">
+                    <label>💬 Ваше сообщение:</label>
+                    <textarea 
+                        id="message" 
+                        placeholder="Что нового в школе? Делитесь анонимно..." 
+                        required
+                        maxlength="500"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>👥 Ваш класс:</label>
+                    <select id="classNumber" required>
+                        <option value="">Выберите класс</option>
+                        <option value="1">1 класс</option>
+                        <option value="2">2 класс</option>
+                        <option value="3">3 класс</option>
+                        <option value="4">4 класс</option>
+                        <option value="5">5 класс</option>
+                        <option value="6">6 класс</option>
+                        <option value="7">7 класс</option>
+                        <option value="8">8 класс</option>
+                        <option value="9">9 класс</option>
+                        <option value="10">10 класс</option>
+                        <option value="11">11 класс</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    📤 Отправить в Telegram
+                </button>
+                
+                <button type="button" class="btn btn-secondary" onclick="openRules()">
+                    📜 Правила
+                </button>
+                
+                <button type="button" class="btn btn-admin" onclick="openAdminLogin()">
+                    🔐 Вход для администрации
+                </button>
+            </form>
+            
+            <div class="status" id="status"></div>
+        </div>
+
+        <!-- ИНФО БЛОК -->
+        <div class="info-block">
+            <p>📱 Сообщения отправляются сразу в Telegram-канал</p>
+            <p>🔒 Ваши данные не сохраняются</p>
+            <p>⚠️ Сообщения проверяются модератором</p>
+        </div>
+
+        <!-- АДМИН ПАНЕЛЬ -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <div>
+                    <h2>🛠️ Панель управления</h2>
+                    <div id="userBadge" class="user-badge" style="margin-top: 5px; display: inline-block;">
+                        <!-- Бейдж пользователя -->
+                    </div>
+                </div>
+                <button class="btn btn-admin" onclick="logoutAdmin()" style="width: auto; padding: 10px 20px; font-size: 14px;">
+                    🚪 Выйти
+                </button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMessages">0</div>
+                    <div class="stat-label">Всего</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="approvedMessages">0</div>
+                    <div class="stat-label">Одобрено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingMessages">0</div>
+                    <div class="stat-label">На проверке</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom: 15px; color: #2c3e50;">📋 Сообщения на модерации:</h3>
+            
+            <div class="messages-list" id="messagesList">
+                <!-- Сообщения будут здесь -->
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="loadAdminData()" style="flex: 1;">
+                    🔄 Обновить
+                </button>
+                <button id="addModeratorBtn" class="btn btn-primary admin-only" onclick="addModerator()" style="flex: 1;">
+                    👥 Добавить пользователя
+                </button>
+            </div>
+            
+            <div id="adminControls" class="admin-only" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                <h4 style="margin-bottom: 10px; color: #2c3e50;">⚙️ Административные функции:</h4>
+                <button class="btn btn-admin" onclick="clearAllMessages()" style="width: 100%; margin-bottom: 10px;">
+                    🗑️ Очистить все сообщения
+                </button>
+                <button class="btn btn-secondary" onclick="exportMessages()" style="width: 100%;">
+                    📤 Экспорт данных
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРАВИЛ -->
+    <div class="modal" id="rulesModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('rulesModal')">×</button>
+            <div class="modal-header">
+                <h2>📜 Правила публикации</h2>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                    Чтобы всем было комфортно, соблюдайте правила:
+                </p>
+                
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🔒</div>
+                        <div class="rule-title">Анонимность</div>
+                        <div class="rule-desc">Не указывайте имена и личные данные</div>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">🎓</div>
+                        <div class="rule-title">Школьные темы</div>
+                        <div class="rule-desc">Только новости и события школы</div>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">🚫</div>
+                        <div class="rule-title">Без оскорблений</div>
+                        <div class="rule-desc">Уважайте других участников</div>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">⚠️</div>
+                        <div class="rule-title">Проверка</div>
+                        <div class="rule-desc">Все сообщения проверяются</div>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">📱</div>
+                        <div class="rule-title">Быстро</div>
+                        <div class="rule-desc">Сообщение сразу в Telegram</div>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">⚖️</div>
+                        <div class="rule-title">Последствия</div>
+                        <div class="rule-desc">Нарушения ведут к блокировке</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 15px; background: #f0f7ff; border-radius: 12px;">
+                    <p style="color: #667eea; font-weight: 600; margin-bottom: 10px;">💡 Как отправить сообщение:</p>
+                    <ol style="color: #666; padding-left: 20px; font-size: 14px;">
+                        <li>Напишите сообщение в поле</li>
+                        <li>Выберите свой класс</li>
+                        <li>Нажмите "Отправить в Telegram"</li>
+                        <li>Сообщение появится в канале после проверки</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('adminLoginModal')">×</button>
+            <div class="modal-header">
+                <h2>🔐 Вход для администрации</h2>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="font-size: 48px; margin-bottom: 15px;">🛡️</div>
+                    <p style="color: #666;">Введите пароль для доступа к панели</p>
+                </div>
+                
+                <div class="login-form">
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        placeholder="Введите ваш пароль"
+                        style="margin-bottom: 20px;">
+                    
+                    <button class="btn btn-admin" onclick="loginAdmin()">
+                        Войти
+                    </button>
+                </div>
+                
+                <div style="font-size: 13px; color: #999; text-align: center; margin-top: 20px;">
+                    Доступны роли: Администратор, Модератор, Учитель
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== НАСТРОЙКИ ПАРОЛЕЙ И РОЛЕЙ =====
+        const USERS = {
+            // Формат: "пароль": {роль, имя}
+            "Ulaula12": { 
+                role: "admin", 
+                name: "Главный администратор",
+                color: "#FF000"
+            },
+            "SKXJNENJ": { 
+                role: "moderator", 
+                name: "Модератор",
+                color: "#4ECDC4"
+            },
+            "KWIXJNEJJ0": { 
+                role: "teacher", 
+                name: "Учитель",
+                color: "#FFD166"
+            },
+            "KWJXJNEN": { 
+                role: "admin", 
+                name: "Директор",
+                color: "#667eea"
+            },
+            "JSKCKWNB": { 
+                role: "teacher", 
+                name: "Классный руководитель",
+                color: "#FFD166"
+            }
+        };
+
+        // Права для каждой роли
+        const PERMISSIONS = {
+            "admin": ["view", "approve", "delete", "add_user", "clear_all", "export", "stats"],
+            "moderator": ["view", "approve", "delete", "stats"],
+            "teacher": ["view", "approve", "stats"]
+        };
+
+        // Telegram настройки
+        const TELEGRAM_BOT_TOKEN = "8248839967:AAEumSgsyaBRHkFucSAbi6-mOXlH7qbFoWw";
+        const TELEGRAM_CHAT_ID = "-1003875408408";
+
+        // Текущий пользователь
+        let currentUser = null;
+
+        // ===== МОДАЛЬНЫЕ ОКНА =====
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function openRules() {
+            openModal('rulesModal');
+        }
+
+        function openAdminLogin() {
+            openModal('adminLoginModal');
+        }
+
+        // ===== СИСТЕМА АВТОРИЗАЦИИ =====
+        function loginAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (USERS[password]) {
+                currentUser = USERS[password];
+                
+                // Закрываем окно входа
+                closeModal('adminLoginModal');
+                
+                // Показываем панель управления
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                // Обновляем бейдж пользователя
+                updateUserBadge();
+                
+                // Настраиваем права доступа
+                setupPermissions();
+                
+                // Загружаем данные
+                loadAdminData();
+                
+                showStatus(`✅ Добро пожаловать, ${currentUser.name}!`, 'success');
+                
+                // Сохраняем в localStorage
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            } else {
+                showStatus('❌ Неверный пароль', 'error');
+            }
+        }
+
+        function updateUserBadge() {
+            const badge = document.getElementById('userBadge');
+            badge.textContent = `${currentUser.name} (${currentUser.role})`;
+            badge.className = `user-badge ${currentUser.role}`;
+            badge.style.background = currentUser.color;
+        }
+
+        function setupPermissions() {
+            const permissions = PERMISSIONS[currentUser.role] || [];
+            
+            // Показываем/скрываем элементы для админов
+            const adminElements = document.querySelectorAll('.admin-only');
+            adminElements.forEach(el => {
+                if (permissions.includes('add_user') || permissions.includes('clear_all')) {
+                    el.classList.add('show');
+                } else {
+                    el.classList.remove('show');
+                }
+            });
+            
+            // Настраиваем кнопки
+            const addUserBtn = document.getElementById('addModeratorBtn');
+            if (addUserBtn && !permissions.includes('add_user')) {
+                addUserBtn.style.display = 'none';
+            }
+            
+            const adminControls = document.getElementById('adminControls');
+            if (adminControls && !permissions.includes('clear_all')) {
+                adminControls.style.display = 'none';
+            }
+        }
+
+        function logoutAdmin() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('adminPanel').style.display = 'none';
+            showStatus('Вы вышли из системы', 'success');
+        }
+
+        // ===== УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ =====
+        function addModerator() {
+            const username = prompt('Имя нового пользователя:');
+            if (!username) return;
+            
+            const password = prompt('Пароль (минимум 4 символа):');
+            if (!password || password.length < 4) {
+                alert('Пароль слишком короткий!');
+                return;
+            }
+            
+            const role = prompt('Роль (admin, moderator, teacher):');
+            if (!['admin', 'moderator', 'teacher'].includes(role)) {
+                alert('Недопустимая роль!');
+                return;
+            }
+            
+            // Добавляем пользователя (в реальном приложении - на сервер)
+            USERS[password] = {
+                role: role,
+                name: username,
+                color: role === 'admin' ? '#667eea' : 
+                       role === 'moderator' ? '#4ECDC4' : '#FFD166'
+            };
+            
+            alert(`✅ Пользователь добавлен!\n\nИмя: ${username}\nРоль: ${role}\nПароль: ${password}`);
+        }
+
+        // ===== УПРАВЛЕНИЕ СООБЩЕНИЯМИ =====
+        function loadAdminData() {
+            const messages = JSON.parse(localStorage.getItem('podslushano_messages') || '[]');
+            const pending = messages.filter(m => m.status === 'pending');
+            const approved = messages.filter(m => m.status === 'approved');
+            
+            // Обновляем статистику
+            document.getElementById('totalMessages').textContent = messages.length;
+            document.getElementById('approvedMessages').textContent = approved.length;
+            document.getElementById('pendingMessages').textContent = pending.length;
+            
+            // Показываем сообщения на модерации
+            const list = document.getElementById('messagesList');
+            
+            if (pending.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>Нет сообщений на модерации</p>
+                        <p style="font-size: 14px; color: #999;">Все сообщения уже проверены</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.innerHTML = '';
+            pending.forEach((msg, index) => {
+                const item = document.createElement('div');
+                item.className = 'message-item';
+                item.innerHTML = `
+                    <div class="message-text">${msg.text}</div>
+                    <div class="message-meta">
+                        <span>Класс: ${msg.class}</span>
+                        <span>${new Date(msg.timestamp).toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                    <div class="message-controls">
+                        <button class="btn btn-primary" onclick="approveMessage(${index})" style="background: #2ecc71;">
+                            ✅ Одобрить
+                        </button>
+                        <button class="btn btn-admin" onclick="deleteMessage(${index})">
+                            ❌ Удалить
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function approveMessage(index) {
+            const messages = JSON.parse(localStorage.getItem('podslushano_messages') || '[]');
+            const pendingMessages = messages.filter(m => m.status === 'pending');
+            
+            if (pendingMessages[index]) {
+                const messageId = messages.findIndex(m => 
+                    m.text === pendingMessages[index].text && 
+                    m.timestamp === pendingMessages[index].timestamp
+                );
+                
+                if (messageId !== -1) {
+                    messages[messageId].status = 'approved';
+                    localStorage.setItem('podslushano_messages', JSON.stringify(messages));
+                    
+                    // Отправляем в Telegram
+                    sendToTelegram(messages[messageId].text, messages[messageId].class);
+                    
+                    loadAdminData();
+                    showStatus('✅ Сообщение одобрено и отправлено', 'success');
+                }
+            }
+        }
+
+        function deleteMessage(index) {
+            const messages = JSON.parse(localStorage.getItem('podslushano_messages') || '[]');
+            const pendingMessages = messages.filter(m => m.status === 'pending');
+            
+            if (pendingMessages[index]) {
+                const messageId = messages.findIndex(m => 
+                    m.text === pendingMessages[index].text && 
+                    m.timestamp === pendingMessages[index].timestamp
+                );
+                
+                if (messageId !== -1) {
+                    messages.splice(messageId, 1);
+                    localStorage.setItem('podslushano_messages', JSON.stringify(messages));
+                    
+                    loadAdminData();
+                    showStatus('❌ Сообщение удалено', 'success');
+                }
+            }
+        }
+
+        function clearAllMessages() {
+            if (confirm('Очистить ВСЕ сообщения? Это действие нельзя отменить!')) {
+                localStorage.removeItem('podslushano_messages');
+                loadAdminData();
+                showStatus('🗑️ Все сообщения очищены', 'success');
+            }
+        }
+
+        function exportMessages() {
+            const messages = JSON.parse(localStorage.getItem('podslushano_messages') || '[]');
+            const dataStr = JSON.stringify(messages, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `podslushano_export_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showStatus('📤 Данные экспортированы', 'success');
+        }
+
+        // ===== ОТПРАВКА В TELEGRAM =====
+        async function sendToTelegram(text, classNumber) {
+            if (TELEGRAM_BOT_TOKEN === "ВАШ_ТОКЕН_БОТА") {
+                console.log('⚠️ Токен бота не настроен');
+                return false;
+            }
+            
+            const message = `📝 НОВОЕ СООБЩЕНИЕ\n\n${text}\n\n👥 Класс: ${classNumber}\n🔒 Анонимно\n📅 ${new Date().toLocaleString('ru-RU', {hour: '2-digit', minute:'2-digit'})}`;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message
+                    })
+                });
+                
+                return response.ok;
+            } catch (error) {
+                console.error('Ошибка:', error);
+                return false;
+            }
+        }
+
+        // ===== ОТПРАВКА СООБЩЕНИЯ ОТ ПОЛЬЗОВАТЕЛЯ =====
+        document.getElementById('messageForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const message = document.getElementById('message').value.trim();
+            const classNumber = document.getElementById('classNumber').value;
+            
+            // Валидация
+            if (!classNumber) {
+                showStatus('❌ Выберите класс', 'error');
+                return;
+            }
+            
+            if (message.length < 3) {
+                showStatus('❌ Сообщение слишком короткое', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Отправка...';
+            
+            // Сохраняем для модерации
+            const messages = JSON.parse(localStorage.getItem('podslushano_messages') || '[]');
+            messages.push({
+                text: message,
+                class: classNumber,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            });
+            localStorage.setItem('podslushano_messages', JSON.stringify(messages));
+            
+            showStatus('✅ Сообщение отправлено на модерацию', 'success');
+            
+            // Если админ онлайн - обновляем
+            if (currentUser) {
+                loadAdminData();
+            }
+            
+            // Сбрасываем форму
+            this.reset();
+            
+            btn.disabled = false;
+            btn.innerHTML = '📤 Отправить в Telegram';
+        });
+
+        // ===== УТИЛИТЫ =====
+        function showStatus(text, type) {
+            const status = document.getElementById('status');
+            status.textContent = text;
+            status.className = `status status-${type}`;
+            status.style.display = 'block';
+            
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 3000);
+        }
+
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Закрытие модалок по клику вне окна
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    closeModal(e.target.id);
+                }
+            });
+            
+            // Если уже авторизован
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('adminPanel').style.display = 'block';
+                updateUserBadge();
+                setupPermissions();
+                loadAdminData();
+            }
+            
+            // Тестовые данные если нет сообщений
+            if (!localStorage.getItem('podslushano_messages')) {
+                const testMessages = [
+                    {
+                        text: "Завтра в столовой новая пицца!",
+                        class: "10",
+                        timestamp: new Date().toISOString(),
+                        status: "pending"
+                    },
+                    {
+                        text: "Кто нашел ключи в раздевалке?",
+                        class: "9",
+                        timestamp: new Date().toISOString(),
+                        status: "pending"
+                    }
+                ];
+                localStorage.setItem('podslushano_messages', JSON.stringify(testMessages));
+            }
+            
+            // Адаптивный размер текстового поля
+            const textarea = document.getElementById('message');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>
